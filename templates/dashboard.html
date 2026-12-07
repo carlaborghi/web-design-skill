@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>{{PAGE_TITLE}} · {{APP_NAME}}</title>
+  <meta name="description" content="{{DESCRIPTION}}">
+  <meta name="theme-color" content="#f5f5f3">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <!-- Tema guardado antes de pintar (evita parpadeo). Va antes de los CSS y sin defer. -->
+  <script src="assets/theme-init.js"></script>
+  <link rel="stylesheet" href="assets/tokens.css">
+  <link rel="stylesheet" href="assets/brand.css">
+  <link rel="stylesheet" href="assets/base.css">
+  <link rel="stylesheet" href="assets/components.css">
+  <link rel="stylesheet" href="assets/app.css">
+  <script src="assets/ui.js" defer></script>
+</head>
+<body class="has-bottom-nav">
+<!-- @icons -->
+
+<!-- Plantilla: app / dashboard. Reemplazá los datos de ejemplo por los reales. -->
+<header class="topbar">
+  <div class="container topbar-inner">
+    <a class="logo" href="#"><span class="logo-mark"><svg class="icon"><use href="#i-wallet"/></svg></span>{{APP_NAME}}</a>
+    <nav class="tabs" aria-label="Principal">
+      <a class="tab" href="#" aria-current="page">Inicio</a>
+      <a class="tab" href="#">Movimientos</a>
+      <a class="tab" href="#">Reportes</a>
+      <a class="tab" href="#">Presupuestos</a>
+    </nav>
+    <span class="spacer"></span>
+    <button type="button" class="theme-switch" role="switch" aria-checked="false" aria-label="Modo oscuro" data-theme-toggle>
+      <span class="theme-switch-track" aria-hidden="true"><svg class="icon sun"><use href="#i-sun"/></svg><svg class="icon moon"><use href="#i-moon"/></svg><span class="theme-switch-thumb"></span></span>
+    </button>
+    <button class="icon-btn" type="button" aria-label="Notificaciones"><svg class="icon"><use href="#i-bell"/></svg></button>
+    <details class="menu">
+      <summary><span class="sr-only">Menú de cuenta de</span><span class="avatar">AL</span></summary>
+      <div class="menu-panel">
+        <a href="#"><svg class="icon"><use href="#i-user"/></svg>Mi perfil</a>
+        <a href="#"><svg class="icon"><use href="#i-settings"/></svg>Configuración</a>
+        <hr>
+        <button type="button"><svg class="icon"><use href="#i-logout"/></svg>Cerrar sesión</button>
+      </div>
+    </details>
+  </div>
+</header>
+
+<main class="container dash">
+  <div class="page-header">
+    <div>
+      <p class="muted page-kicker">Hola, Ana</p>
+      <h1>Resumen de diciembre</h1>
+    </div>
+    <div class="row page-actions">
+      <select class="select select-inline" aria-label="Período">
+        <option>Diciembre 2026</option><option>Noviembre 2026</option><option>Octubre 2026</option>
+      </select>
+      <button class="btn btn-primary hide-mobile" type="button" data-open="new-movement"><svg class="icon"><use href="#i-plus"/></svg>Nuevo movimiento</button>
+    </div>
+  </div>
+
+  <div class="banner banner-warn" role="status">
+    <svg class="icon"><use href="#i-alert"/></svg>
+    <p><strong>Tenés 2 vencimientos esta semana.</strong> Tarjeta Visa ($&nbsp;84.300) el jueves y expensas ($&nbsp;52.000) el viernes.</p>
+  </div>
+
+  <div class="kpis">
+    <article class="card kpi featured">
+      <span class="kpi-label"><svg class="icon"><use href="#i-wallet"/></svg>Balance del mes</span>
+      <span class="kpi-value">$&nbsp;120.500</span>
+      <span class="kpi-delta">Te quedan 24 días</span>
+    </article>
+    <article class="card kpi">
+      <span class="kpi-label">Ingresos</span>
+      <span class="kpi-value">$&nbsp;1.300.000</span>
+      <span class="kpi-delta positive"><svg class="icon icon-inline"><use href="#i-up"/></svg>12% vs. nov.</span>
+    </article>
+    <article class="card kpi">
+      <span class="kpi-label">Gastos</span>
+      <span class="kpi-value">$&nbsp;1.179.500</span>
+      <span class="kpi-delta negative"><svg class="icon icon-inline"><use href="#i-up"/></svg>8% vs. nov.</span>
+    </article>
+    <article class="card kpi">
+      <span class="kpi-label">Ahorro</span>
+      <span class="kpi-value">9,3 %</span>
+      <span class="kpi-delta muted">Meta: 15 %</span>
+    </article>
+  </div>
+
+  <div class="dash-grid">
+    <article class="card">
+      <div class="card-header">
+        <h2 class="card-title">Ingresos y gastos</h2>
+        <span class="spacer"></span>
+        <div class="legend"><span><i></i>Ingresos</span><span><i class="alt"></i>Gastos</span></div>
+      </div>
+      <div class="columns" role="img" aria-label="Ingresos y gastos de julio a diciembre: los ingresos superan a los gastos todos los meses salvo septiembre.">
+        <div class="column-group"><div class="column-pair"><span class="column" data-value="70%"></span><span class="column alt" data-value="62%"></span></div></div>
+        <div class="column-group"><div class="column-pair"><span class="column" data-value="74%"></span><span class="column alt" data-value="60%"></span></div></div>
+        <div class="column-group"><div class="column-pair"><span class="column" data-value="66%"></span><span class="column alt" data-value="78%"></span></div></div>
+        <div class="column-group"><div class="column-pair"><span class="column" data-value="80%"></span><span class="column alt" data-value="70%"></span></div></div>
+        <div class="column-group"><div class="column-pair"><span class="column" data-value="78%"></span><span class="column alt" data-value="69%"></span></div></div>
+        <div class="column-group"><div class="column-pair"><span class="column" data-value="92%"></span><span class="column alt" data-value="84%"></span></div></div>
+      </div>
+      <div class="column-labels" aria-hidden="true"><span>Jul</span><span>Ago</span><span>Sep</span><span>Oct</span><span>Nov</span><span>Dic</span></div>
+    </article>
+
+    <article class="card">
+      <div class="card-header"><h2 class="card-title">Gastos por categoría</h2></div>
+      <div class="bars">
+        <div class="bar-row"><span>Vivienda</span><div class="bar-track"><div class="bar-fill" data-value="78%"></div></div><span class="num">$&nbsp;412.000</span></div>
+        <div class="bar-row"><span>Supermercado</span><div class="bar-track"><div class="bar-fill" data-value="52%"></div></div><span class="num">$&nbsp;276.400</span></div>
+        <div class="bar-row"><span>Transporte</span><div class="bar-track"><div class="bar-fill" data-value="30%"></div></div><span class="num">$&nbsp;158.000</span></div>
+        <div class="bar-row"><span>Salidas</span><div class="bar-track"><div class="bar-fill" data-value="24%"></div></div><span class="num">$&nbsp;126.900</span></div>
+        <div class="bar-row"><span>Servicios</span><div class="bar-track"><div class="bar-fill" data-value="18%"></div></div><span class="num">$&nbsp;96.200</span></div>
+      </div>
+    </article>
+  </div>
+
+  <article class="card">
+    <div class="card-header card-header-wrap">
+      <h2 class="card-title">Últimos movimientos</h2>
+      <span class="spacer"></span>
+      <div class="pills" role="group" aria-label="Filtrar movimientos">
+        <button class="pill" type="button" aria-pressed="true">Todos</button>
+        <button class="pill" type="button" aria-pressed="false">Ingresos</button>
+        <button class="pill" type="button" aria-pressed="false">Gastos</button>
+        <button class="pill" type="button" aria-pressed="false">Pendientes</button>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table class="table stack-mobile">
+        <thead>
+          <tr><th>Detalle</th><th>Fecha</th><th>Categoría</th><th>Estado</th><th class="num">Monto</th><th><span class="sr-only">Acciones</span></th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td data-mobile="main"><div class="cell-main">Sueldo diciembre</div><div class="cell-sub">Transferencia · Banco Nación</div></td>
+            <td data-mobile="meta" data-label="Fecha">01/12</td>
+            <td data-mobile="hide"><span class="badge">Sueldo</span></td>
+            <td data-mobile="hide"><span class="badge badge-ok">Acreditado</span></td>
+            <td class="num positive" data-mobile="amount">+ $&nbsp;1.300.000</td>
+            <td data-mobile="end" class="actions"><button class="icon-btn" type="button" aria-label="Eliminar Sueldo diciembre" data-confirm="¿Eliminar este movimiento?" data-confirm-body="Se va a borrar «Sueldo diciembre»." data-confirm-label="Eliminar" data-danger data-remove="tr" data-toast="Movimiento eliminado"><svg class="icon"><use href="#i-trash"/></svg></button></td>
+          </tr>
+          <tr>
+            <td data-mobile="main"><div class="cell-main">Supermercado Día</div><div class="cell-sub">Débito · Visa</div></td>
+            <td data-mobile="meta" data-label="Fecha">05/12</td>
+            <td data-mobile="hide"><span class="badge">Supermercado</span></td>
+            <td data-mobile="hide"><span class="badge badge-ok">Pagado</span></td>
+            <td class="num negative" data-mobile="amount">− $&nbsp;48.230</td>
+            <td data-mobile="end" class="actions"><button class="icon-btn" type="button" aria-label="Eliminar Supermercado Día" data-confirm="¿Eliminar este movimiento?" data-confirm-body="Se va a borrar «Supermercado Día»." data-confirm-label="Eliminar" data-danger data-remove="tr" data-toast="Movimiento eliminado"><svg class="icon"><use href="#i-trash"/></svg></button></td>
+          </tr>
+          <tr>
+            <td data-mobile="main"><div class="cell-main">Expensas</div><div class="cell-sub">Consorcio Av. Rivadavia</div></td>
+            <td data-mobile="meta" data-label="Vence">12/12</td>
+            <td data-mobile="hide"><span class="badge">Vivienda</span></td>
+            <td data-mobile="hide"><span class="badge badge-warn">Pendiente</span></td>
+            <td class="num negative" data-mobile="amount">− $&nbsp;52.000</td>
+            <td data-mobile="end" class="actions"><button class="icon-btn" type="button" aria-label="Eliminar Expensas" data-confirm="¿Eliminar este movimiento?" data-confirm-body="Se va a borrar «Expensas»." data-confirm-label="Eliminar" data-danger data-remove="tr" data-toast="Movimiento eliminado"><svg class="icon"><use href="#i-trash"/></svg></button></td>
+          </tr>
+          <tr>
+            <td data-mobile="main"><div class="cell-main">Tarjeta Visa</div><div class="cell-sub">Resumen noviembre</div></td>
+            <td data-mobile="meta" data-label="Vence">11/12</td>
+            <td data-mobile="hide"><span class="badge">Tarjetas</span></td>
+            <td data-mobile="hide"><span class="badge badge-bad">Vencido</span></td>
+            <td class="num negative" data-mobile="amount">− $&nbsp;84.300</td>
+            <td data-mobile="end" class="actions"><button class="icon-btn" type="button" aria-label="Eliminar Tarjeta Visa" data-confirm="¿Eliminar este movimiento?" data-confirm-body="Se va a borrar «Tarjeta Visa»." data-confirm-label="Eliminar" data-danger data-remove="tr" data-toast="Movimiento eliminado"><svg class="icon"><use href="#i-trash"/></svg></button></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </article>
+</main>
+
+<nav class="bottom-nav" aria-label="Principal">
+  <a href="#" aria-current="page"><svg class="icon icon-lg"><use href="#i-home"/></svg>Inicio</a>
+  <a href="#"><svg class="icon icon-lg"><use href="#i-list"/></svg>Movim.</a>
+  <a href="#" data-open="new-movement" aria-label="Nuevo movimiento"><span class="fab"><svg class="icon icon-lg"><use href="#i-plus"/></svg></span></a>
+  <a href="#"><svg class="icon icon-lg"><use href="#i-chart"/></svg>Reportes</a>
+  <a href="#"><svg class="icon icon-lg"><use href="#i-menu"/></svg>Más</a>
+</nav>
+
+<dialog class="dialog" id="new-movement" aria-labelledby="nm-title">
+  <form method="dialog" novalidate data-validate data-success-toast="Movimiento guardado">
+    <div class="dialog-body">
+      <div class="row">
+        <h2 class="dialog-title" id="nm-title">Nuevo movimiento</h2>
+        <span class="spacer"></span>
+        <button class="icon-btn" type="button" data-close aria-label="Cerrar"><svg class="icon"><use href="#i-x"/></svg></button>
+      </div>
+      <fieldset class="segmented" aria-label="Tipo">
+        <label><input type="radio" name="kind" value="expense" checked>Gasto</label>
+        <label><input type="radio" name="kind" value="income">Ingreso</label>
+      </fieldset>
+      <div class="field">
+        <label class="label" for="nm-amount">Monto</label>
+        <div class="input-group"><span class="prefix">$</span><input class="input" id="nm-amount" name="amount" inputmode="decimal" placeholder="0" required pattern="[0-9]+([.,][0-9]{1,2})?" aria-describedby="nm-amount-err" autofocus></div>
+        <p class="error-text" id="nm-amount-err" hidden><svg class="icon"><use href="#i-alert"/></svg>Ingresá un monto mayor a cero.</p>
+      </div>
+      <div class="field">
+        <label class="label" for="nm-cat">Categoría</label>
+        <select class="select" id="nm-cat"><option>Supermercado</option><option>Vivienda</option><option>Transporte</option><option>Salidas</option></select>
+      </div>
+      <div class="field">
+        <label class="label" for="nm-note">Detalle <span class="opt">(opcional)</span></label>
+        <input class="input" id="nm-note" placeholder="Ej.: compra del mes">
+      </div>
+    </div>
+    <div class="dialog-actions">
+      <button class="btn" type="button" data-close>Cancelar</button>
+      <button class="btn btn-primary" type="submit" value="ok">Guardar</button>
+    </div>
+  </form>
+</dialog>
+</body>
+</html>

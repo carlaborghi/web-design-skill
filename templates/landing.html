@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>{{PAGE_TITLE}} · {{APP_NAME}}</title>
+  <meta name="description" content="{{DESCRIPTION}}">
+  <meta name="theme-color" content="#f5f5f3">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <!-- Tema guardado antes de pintar (evita parpadeo). Va antes de los CSS y sin defer. -->
+  <script src="assets/theme-init.js"></script>
+  <link rel="stylesheet" href="assets/tokens.css">
+  <link rel="stylesheet" href="assets/brand.css">
+  <link rel="stylesheet" href="assets/base.css">
+  <link rel="stylesheet" href="assets/components.css">
+  <link rel="stylesheet" href="assets/app.css">
+  <script src="assets/ui.js" defer></script>
+</head>
+<body>
+<!-- @icons -->
+
+<!-- Plantilla: landing / sitio público. -->
+<header class="topbar site-header">
+  <div class="container topbar-inner">
+    <a class="logo" href="#"><span class="logo-mark"><svg class="icon"><use href="#i-wallet"/></svg></span>{{APP_NAME}}</a>
+    <nav class="site-nav" aria-label="Secciones">
+      <a href="#features">Funciones</a><a href="#pricing">Precios</a><a href="#faq">Preguntas</a>
+    </nav>
+    <div class="row site-actions">
+      <button type="button" class="theme-switch" role="switch" aria-checked="false" aria-label="Modo oscuro" data-theme-toggle>
+        <span class="theme-switch-track" aria-hidden="true"><svg class="icon sun"><use href="#i-sun"/></svg><svg class="icon moon"><use href="#i-moon"/></svg><span class="theme-switch-thumb"></span></span>
+      </button>
+      <a class="btn btn-ghost hide-mobile" href="#">Ingresar</a>
+      <a class="btn btn-primary" href="#">Probar gratis</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="container">
+      <span class="eyebrow"><svg class="icon"><use href="#i-zap"/></svg>Nuevo: reportes automáticos</span>
+      <h1>Tus finanzas, claras en minutos</h1>
+      <p class="lead">Registrá ingresos y gastos, mirá en qué se te va la plata y llegá a fin de mes con margen. Desde el celu o la compu.</p>
+      <div class="row">
+        <a class="btn btn-primary btn-lg" href="#">Empezar gratis<svg class="icon"><use href="#i-arrow"/></svg></a>
+        <a class="btn btn-lg" href="#features">Ver cómo funciona</a>
+      </div>
+      <p class="hint hero-note">Sin tarjeta de crédito · Cancelás cuando quieras</p>
+
+      <div class="hero-visual" aria-hidden="true">
+        <div class="kpis">
+          <div class="card kpi featured"><span class="kpi-label">Balance</span><span class="kpi-value">$&nbsp;120.500</span></div>
+          <div class="card kpi"><span class="kpi-label">Ingresos</span><span class="kpi-value">$&nbsp;1,3 M</span></div>
+          <div class="card kpi"><span class="kpi-label">Gastos</span><span class="kpi-value">$&nbsp;1,18 M</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="features">
+    <div class="container">
+      <div class="section-head">
+        <p class="section-title">Funciones</p>
+        <h2>Todo lo que necesitás, nada que sobre</h2>
+        <p>Pensado para usarlo todos los días sin perder tiempo.</p>
+      </div>
+      <div class="features">
+        <article class="card feature"><span class="feature-icon"><svg class="icon"><use href="#i-zap"/></svg></span><h3>Carga en 5 segundos</h3><p>Monto, categoría y listo. El resto se completa solo.</p></article>
+        <article class="card feature"><span class="feature-icon"><svg class="icon"><use href="#i-chart"/></svg></span><h3>Reportes claros</h3><p>Ves de un vistazo en qué gastás y cómo venís contra el mes pasado.</p></article>
+        <article class="card feature"><span class="feature-icon"><svg class="icon"><use href="#i-bell"/></svg></span><h3>Avisos de vencimientos</h3><p>Te avisamos antes de que venza la tarjeta o las expensas.</p></article>
+        <article class="card feature"><span class="feature-icon"><svg class="icon"><use href="#i-phone"/></svg></span><h3>En todos tus dispositivos</h3><p>Funciona igual de bien en el celu, la tablet y la compu.</p></article>
+        <article class="card feature"><span class="feature-icon"><svg class="icon"><use href="#i-shield"/></svg></span><h3>Tus datos, seguros</h3><p>Cifrado de punta a punta y respaldo diario.</p></article>
+        <article class="card feature"><span class="feature-icon"><svg class="icon"><use href="#i-download"/></svg></span><h3>Exportá cuando quieras</h3><p>Bajá todo a Excel o PDF con un clic.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt" id="pricing">
+    <div class="container">
+      <div class="section-head">
+        <p class="section-title">Precios</p>
+        <h2>Un plan para cada etapa</h2>
+        <p>Empezá gratis y pasate cuando lo necesites.</p>
+      </div>
+      <div class="pricing">
+        <article class="card plan">
+          <h3>Gratis</h3><p class="price">$&nbsp;0 <small>/mes</small></p>
+          <ul><li><svg class="icon"><use href="#i-check"/></svg>1 cuenta</li><li><svg class="icon"><use href="#i-check"/></svg>Reportes del mes</li><li><svg class="icon"><use href="#i-check"/></svg>App web y mobile</li></ul>
+          <a class="btn btn-block" href="#">Empezar</a>
+        </article>
+        <article class="card plan recommended">
+          <div class="row"><h3>Personal</h3><span class="badge badge-brand">Recomendado</span></div>
+          <p class="price">$&nbsp;4.900 <small>/mes</small></p>
+          <ul><li><svg class="icon"><use href="#i-check"/></svg>Cuentas ilimitadas</li><li><svg class="icon"><use href="#i-check"/></svg>Avisos de vencimientos</li><li><svg class="icon"><use href="#i-check"/></svg>Exportar a Excel y PDF</li><li><svg class="icon"><use href="#i-check"/></svg>Presupuestos por categoría</li></ul>
+          <a class="btn btn-primary btn-block" href="#">Probar 30 días gratis</a>
+        </article>
+        <article class="card plan">
+          <h3>Familia</h3><p class="price">$&nbsp;8.900 <small>/mes</small></p>
+          <ul><li><svg class="icon"><use href="#i-check"/></svg>Todo lo de Personal</li><li><svg class="icon"><use href="#i-check"/></svg>Hasta 5 personas</li><li><svg class="icon"><use href="#i-check"/></svg>Gastos compartidos</li></ul>
+          <a class="btn btn-block" href="#">Elegir Familia</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="faq">
+    <div class="container">
+      <div class="section-head"><p class="section-title">Preguntas frecuentes</p><h2>¿Tenés dudas?</h2></div>
+      <div class="faq">
+        <details><summary>¿Necesito instalar algo?<svg class="icon"><use href="#i-plus"/></svg></summary><p>No. Funciona desde el navegador. Si querés, la podés agregar a la pantalla de inicio del celu.</p></details>
+        <details><summary>¿Puedo cancelar cuando quiera?<svg class="icon"><use href="#i-plus"/></svg></summary><p>Sí, desde Configuración, en un clic y sin llamadas.</p></details>
+        <details><summary>¿Dónde se guardan mis datos?<svg class="icon"><use href="#i-plus"/></svg></summary><p>En servidores cifrados, con respaldo diario. Nunca compartimos tu información.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="cta">
+        <h2>Empezá hoy y cerrá el mes sin sorpresas</h2>
+        <p>Probalo gratis. Si no te sirve, no pagás nada.</p>
+        <a class="btn btn-lg" href="#">Crear mi cuenta</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div><a class="logo" href="#"><span class="logo-mark"><svg class="icon"><use href="#i-wallet"/></svg></span>{{APP_NAME}}</a><p class="footer-note">Hecho en Buenos Aires.</p></div>
+    <div><h4>Producto</h4><ul><li><a href="#">Funciones</a></li><li><a href="#">Precios</a></li><li><a href="#">Novedades</a></li></ul></div>
+    <div><h4>Ayuda</h4><ul><li><a href="#">Centro de ayuda</a></li><li><a href="#">Contacto</a></li></ul></div>
+    <div><h4>Legal</h4><ul><li><a href="#">Términos</a></li><li><a href="#">Privacidad</a></li></ul></div>
+  </div>
+</footer>
+</body>
+</html>

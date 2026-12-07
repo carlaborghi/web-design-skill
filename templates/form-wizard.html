@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>{{PAGE_TITLE}} · {{APP_NAME}}</title>
+  <meta name="description" content="{{DESCRIPTION}}">
+  <meta name="theme-color" content="#f5f5f3">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <!-- Tema guardado antes de pintar (evita parpadeo). Va antes de los CSS y sin defer. -->
+  <script src="assets/theme-init.js"></script>
+  <link rel="stylesheet" href="assets/tokens.css">
+  <link rel="stylesheet" href="assets/brand.css">
+  <link rel="stylesheet" href="assets/base.css">
+  <link rel="stylesheet" href="assets/components.css">
+  <link rel="stylesheet" href="assets/app.css">
+  <script src="assets/ui.js" defer></script>
+</head>
+<body>
+<!-- @icons -->
+
+<!-- Plantilla: formulario / trámite en pasos. -->
+<header class="topbar">
+  <div class="container topbar-inner">
+    <a class="logo" href="#"><span class="logo-mark"><svg class="icon"><use href="#i-users"/></svg></span>Club Social</a>
+    <span class="spacer"></span>
+    <button type="button" class="theme-switch" role="switch" aria-checked="false" aria-label="Modo oscuro" data-theme-toggle>
+      <span class="theme-switch-track" aria-hidden="true"><svg class="icon sun"><use href="#i-sun"/></svg><svg class="icon moon"><use href="#i-moon"/></svg><span class="theme-switch-thumb"></span></span>
+    </button>
+    <a class="btn btn-ghost" href="#">Ayuda</a>
+  </div>
+</header>
+
+<main class="container container-narrow wizard">
+  <a class="back-link" href="#"><svg class="icon"><use href="#i-back"/></svg>Volver</a>
+  <h1>Asociate al club</h1>
+  <p class="muted">Completá tus datos en 3 pasos. Te lleva menos de 2 minutos.</p>
+
+  <ol class="stepper" aria-label="Pasos">
+    <li aria-current="step"><span>Tus datos</span></li>
+    <li><span>Plan</span></li>
+    <li><span>Confirmación</span></li>
+  </ol>
+
+  <form class="card wizard-card" novalidate data-wizard data-success-toast="Solicitud enviada">
+    <!-- Paso 1 -->
+    <fieldset class="wizard-step" data-step="1">
+      <legend class="wizard-legend">Tus datos</legend>
+      <div class="form-grid cols-2">
+        <div class="field">
+          <label class="label" for="w-name">Nombre y apellido</label>
+          <input class="input" id="w-name" name="name" autocomplete="name" required minlength="3" data-summary-label="Nombre" aria-describedby="w-name-err">
+          <p class="error-text" id="w-name-err" hidden><svg class="icon"><use href="#i-alert"/></svg>Escribí tu nombre y apellido.</p>
+        </div>
+        <div class="field">
+          <label class="label" for="w-dni">DNI</label>
+          <input class="input" id="w-dni" name="dni" inputmode="numeric" pattern="[0-9]{7,8}" required data-summary-label="DNI" aria-describedby="w-dni-hint w-dni-err">
+          <p class="hint" id="w-dni-hint">Sin puntos, 7 u 8 números.</p>
+          <p class="error-text" id="w-dni-err" hidden><svg class="icon"><use href="#i-alert"/></svg>El DNI tiene que tener 7 u 8 números.</p>
+        </div>
+        <div class="field">
+          <label class="label" for="w-email">Email</label>
+          <input class="input" id="w-email" name="email" type="email" autocomplete="email" required data-summary-label="Email" aria-describedby="w-email-err">
+          <p class="error-text" id="w-email-err" hidden><svg class="icon"><use href="#i-alert"/></svg>Revisá el email: falta la @ o el dominio.</p>
+        </div>
+        <div class="field">
+          <label class="label" for="w-phone">Celular <span class="opt">(opcional)</span></label>
+          <input class="input" id="w-phone" name="phone" type="tel" autocomplete="tel" placeholder="11 2345-6789">
+        </div>
+      </div>
+    </fieldset>
+
+    <!-- Paso 2 -->
+    <fieldset class="wizard-step" data-step="2" hidden>
+      <legend class="wizard-legend">Elegí tu plan</legend>
+      <div class="plan-options">
+        <label class="plan-option"><input type="radio" name="plan" value="Social" checked data-summary-label="Plan"><span><strong>Social</strong><small>Acceso a sede y eventos</small></span><b class="num">$&nbsp;12.000/mes</b></label>
+        <label class="plan-option"><input type="radio" name="plan" value="Deportivo" data-summary-label="Plan"><span><strong>Deportivo</strong><small>Todo lo social + pileta y gimnasio</small></span><b class="num">$&nbsp;24.500/mes</b></label>
+        <label class="plan-option"><input type="radio" name="plan" value="Familiar" data-summary-label="Plan"><span><strong>Familiar</strong><small>Hasta 4 integrantes</small></span><b class="num">$&nbsp;39.900/mes</b></label>
+      </div>
+      <label class="check"><input type="checkbox" name="debit" data-summary-label="Débito automático"><span>Quiero adherirme al débito automático <span class="muted">(10 % de descuento)</span></span></label>
+    </fieldset>
+
+    <!-- Paso 3 -->
+    <fieldset class="wizard-step" data-step="3" hidden>
+      <legend class="wizard-legend">Revisá y confirmá</legend>
+      <dl class="summary" data-summary></dl>
+      <label class="check"><input type="checkbox" name="terms" required aria-describedby="w-terms-err"><span>Acepto el <a href="#">reglamento del club</a>.</span></label>
+      <p class="error-text" id="w-terms-err" hidden><svg class="icon"><use href="#i-alert"/></svg>Para seguir, aceptá el reglamento.</p>
+    </fieldset>
+
+    <!-- Éxito -->
+    <div class="wizard-done" data-step="done" hidden>
+      <div class="done-icon"><svg class="icon icon-lg"><use href="#i-check"/></svg></div>
+      <h2>¡Listo, ya sos socio!</h2>
+      <p class="muted">Te mandamos un email con tu carnet digital y los próximos pasos.</p>
+      <a class="btn btn-primary" href="#">Ir a mi cuenta</a>
+    </div>
+
+    <div class="wizard-actions">
+      <button class="btn" type="button" data-prev hidden>Atrás</button>
+      <span class="spacer"></span>
+      <button class="btn btn-primary" type="submit" data-next><span data-label>Continuar</span><svg class="icon"><use href="#i-arrow"/></svg></button>
+    </div>
+  </form>
+</main>
+</body>
+</html>

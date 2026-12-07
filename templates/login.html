@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>{{PAGE_TITLE}} · {{APP_NAME}}</title>
+  <meta name="description" content="{{DESCRIPTION}}">
+  <meta name="theme-color" content="#f5f5f3">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <!-- Tema guardado antes de pintar (evita parpadeo). Va antes de los CSS y sin defer. -->
+  <script src="assets/theme-init.js"></script>
+  <link rel="stylesheet" href="assets/tokens.css">
+  <link rel="stylesheet" href="assets/brand.css">
+  <link rel="stylesheet" href="assets/base.css">
+  <link rel="stylesheet" href="assets/components.css">
+  <link rel="stylesheet" href="assets/app.css">
+  <script src="assets/ui.js" defer></script>
+</head>
+<body>
+<!-- @icons -->
+
+<!-- Plantilla: login. -->
+<main class="auth">
+  <div class="auth-corner">
+  <button type="button" class="theme-switch" role="switch" aria-checked="false" aria-label="Modo oscuro" data-theme-toggle>
+    <span class="theme-switch-track" aria-hidden="true"><svg class="icon sun"><use href="#i-sun"/></svg><svg class="icon moon"><use href="#i-moon"/></svg><span class="theme-switch-thumb"></span></span>
+  </button>
+  </div>
+
+  <form class="card auth-card" novalidate data-validate action="#" method="post">
+    <a class="logo" href="#"><span class="logo-mark"><svg class="icon"><use href="#i-wallet"/></svg></span>{{APP_NAME}}</a>
+    <h1>Ingresá a tu cuenta</h1>
+    <p class="lead">Qué bueno verte de nuevo.</p>
+
+    <div class="banner banner-bad" role="alert" data-login-error hidden>
+      <svg class="icon"><use href="#i-alert"/></svg>
+      <p>El email o la contraseña no coinciden. Revisalos y probá de nuevo.</p>
+    </div>
+
+    <div class="field">
+      <label class="label" for="l-email">Email</label>
+      <input class="input" id="l-email" name="email" type="email" autocomplete="email" required aria-describedby="l-email-err">
+      <p class="error-text" id="l-email-err" hidden><svg class="icon"><use href="#i-alert"/></svg>Ingresá un email válido.</p>
+    </div>
+
+    <div class="field">
+      <label class="label" for="l-pass">Contraseña</label>
+      <div class="password-field">
+        <input class="input" id="l-pass" name="password" type="password" autocomplete="current-password" required aria-describedby="l-pass-err">
+        <button class="icon-btn" type="button" aria-label="Mostrar contraseña" aria-pressed="false" data-toggle-password="l-pass"><svg class="icon"><use href="#i-eye"/></svg></button>
+      </div>
+      <p class="error-text" id="l-pass-err" hidden><svg class="icon"><use href="#i-alert"/></svg>Ingresá tu contraseña.</p>
+      <div class="link-row"><a href="#">¿Olvidaste tu contraseña?</a></div>
+    </div>
+
+    <button class="btn btn-primary btn-lg btn-block" type="submit">Ingresar</button>
+    <p class="auth-foot">¿No tenés cuenta? <a href="#">Creá una</a></p>
+  </form>
+</main>
+</body>
+</html>
