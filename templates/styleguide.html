@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>{{PAGE_TITLE}} · {{APP_NAME}}</title>
+  <meta name="description" content="{{DESCRIPTION}}">
+  <meta name="theme-color" content="#f5f5f3">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <!-- Tema guardado antes de pintar (evita parpadeo). Va antes de los CSS y sin defer. -->
+  <script src="assets/theme-init.js"></script>
+  <link rel="stylesheet" href="assets/tokens.css">
+  <link rel="stylesheet" href="assets/brand.css">
+  <link rel="stylesheet" href="assets/base.css">
+  <link rel="stylesheet" href="assets/components.css">
+  <link rel="stylesheet" href="assets/app.css">
+  <script src="assets/ui.js" defer></script>
+  <script src="assets/styleguide.js" defer></script>
+</head>
+<body>
+<!-- @icons -->
+
+<!-- Catálogo de componentes: referencia visual del diseño estándar. -->
+<header class="topbar">
+  <div class="container topbar-inner">
+    <a class="logo" href="#"><span class="logo-mark"><svg class="icon"><use href="#i-zap"/></svg></span>Catálogo · {{APP_NAME}}</a>
+    <span class="spacer"></span>
+    <label class="sr-only" for="sg-brand">Color de marca</label>
+    <input id="sg-brand" class="sg-brand-picker" type="color" value="#1d4f91" data-brand-picker>
+    <button type="button" class="theme-switch" role="switch" aria-checked="false" aria-label="Modo oscuro" data-theme-toggle>
+      <span class="theme-switch-track" aria-hidden="true"><svg class="icon sun"><use href="#i-sun"/></svg><svg class="icon moon"><use href="#i-moon"/></svg><span class="theme-switch-thumb"></span></span>
+    </button>
+  </div>
+</header>
+
+<main class="container sg">
+  <div><h1>Diseño estándar</h1><p class="muted">Todos los componentes y estados. Cambiá el color de marca y el tema para ver cómo responden.</p></div>
+
+  <section class="sg-section"><h2>Colores</h2>
+    <div class="sg-swatches">
+      <div class="sg-swatch"><i data-swatch="--brand"></i><span>--brand</span></div>
+      <div class="sg-swatch"><i data-swatch="--brand-soft"></i><span>--brand-soft</span></div>
+      <div class="sg-swatch"><i data-swatch="--brand-text"></i><span>--brand-text</span></div>
+      <div class="sg-swatch"><i data-swatch="--bg"></i><span>--bg</span></div>
+      <div class="sg-swatch"><i data-swatch="--surface"></i><span>--surface</span></div>
+      <div class="sg-swatch"><i data-swatch="--surface-2"></i><span>--surface-2</span></div>
+      <div class="sg-swatch"><i data-swatch="--ink"></i><span>--ink</span></div>
+      <div class="sg-swatch"><i data-swatch="--muted"></i><span>--muted</span></div>
+      <div class="sg-swatch"><i data-swatch="--line"></i><span>--line</span></div>
+      <div class="sg-swatch"><i data-swatch="--line-soft"></i><span>--line-soft</span></div>
+      <div class="sg-swatch"><i data-swatch="--ok"></i><span>--ok</span></div>
+      <div class="sg-swatch"><i data-swatch="--ok-soft"></i><span>--ok-soft</span></div>
+      <div class="sg-swatch"><i data-swatch="--warn"></i><span>--warn</span></div>
+      <div class="sg-swatch"><i data-swatch="--warn-soft"></i><span>--warn-soft</span></div>
+      <div class="sg-swatch"><i data-swatch="--bad"></i><span>--bad</span></div>
+      <div class="sg-swatch"><i data-swatch="--bad-soft"></i><span>--bad-soft</span></div>
+      <div class="sg-swatch"><i data-swatch="--info"></i><span>--info</span></div>
+      <div class="sg-swatch"><i data-swatch="--info-soft"></i><span>--info-soft</span></div>
+    </div>
+  </section>
+
+  <section class="sg-section sg-type"><h2>Tipografía</h2>
+    <p class="hero-sample">Display · Tus finanzas, claras</p>
+    <h1>H1 · Resumen de diciembre</h1>
+    <h2>H2 · Últimos movimientos</h2>
+    <h3>H3 · Gastos por categoría</h3>
+    <p>Texto base de 15px con interlineado 1,5. Los números usan cifras tabulares: $&nbsp;1.234,56.</p>
+    <p class="muted">Texto secundario (muted) para ayudas y metadatos.</p>
+    <p class="section-title">Título de sección</p>
+  </section>
+
+  <section class="sg-section"><h2>Botones</h2>
+    <div class="sg-row">
+      <button class="btn btn-primary" type="button">Primario</button>
+      <button class="btn" type="button">Secundario</button>
+      <button class="btn btn-ghost" type="button">Ghost</button>
+      <button class="btn btn-danger" type="button">Peligro</button>
+      <button class="btn btn-primary" type="button" disabled>Deshabilitado</button>
+      <button class="btn btn-primary btn-lg" type="button">Grande<svg class="icon"><use href="#i-arrow"/></svg></button>
+      <button class="icon-btn" type="button" aria-label="Editar"><svg class="icon"><use href="#i-edit"/></svg></button>
+    </div>
+  </section>
+
+  <section class="sg-section"><h2>Formularios</h2>
+    <form class="card form-grid cols-2" novalidate data-validate data-success-toast="Formulario válido">
+      <div class="field">
+        <label class="label" for="sg-a">Campo de texto</label>
+        <input class="input" id="sg-a" required aria-describedby="sg-a-err" placeholder="Escribí algo">
+        <p class="error-text" id="sg-a-err" hidden><svg class="icon"><use href="#i-alert"/></svg>Este campo es obligatorio.</p>
+      </div>
+      <div class="field">
+        <label class="label" for="sg-b">Monto</label>
+        <div class="input-group"><span class="prefix">$</span><input class="input" id="sg-b" inputmode="decimal" placeholder="0"></div>
+        <p class="hint">Ayuda debajo del campo.</p>
+      </div>
+      <div class="field">
+        <label class="label" for="sg-c">Select</label>
+        <select class="select" id="sg-c"><option>Opción 1</option><option>Opción 2</option></select>
+      </div>
+      <div class="field">
+        <span class="label" id="sg-seg">Control segmentado</span>
+        <fieldset class="segmented" aria-labelledby="sg-seg">
+          <label><input type="radio" name="sg-seg" checked>Mes</label>
+          <label><input type="radio" name="sg-seg">Trimestre</label>
+          <label><input type="radio" name="sg-seg">Año</label>
+        </fieldset>
+      </div>
+      <div class="field span-2">
+        <label class="label" for="sg-d">Área de texto <span class="opt">(opcional)</span></label>
+        <textarea class="textarea" id="sg-d"></textarea>
+      </div>
+      <label class="check span-2"><input type="checkbox"><span>Casilla de verificación</span></label>
+      <div class="span-2"><button class="btn btn-primary" type="submit">Validar</button></div>
+    </form>
+  </section>
+
+  <section class="sg-section"><h2>Badges y filtros</h2>
+    <div class="sg-row">
+      <span class="badge">Neutro</span><span class="badge badge-ok">Pagado</span><span class="badge badge-warn">Pendiente</span>
+      <span class="badge badge-bad">Vencido</span><span class="badge badge-info">Info</span><span class="badge badge-brand">Marca</span>
+    </div>
+    <div class="pills" role="group" aria-label="Filtros de ejemplo">
+      <button class="pill" type="button" aria-pressed="true">Todos</button><button class="pill" type="button" aria-pressed="false">Ingresos</button><button class="pill" type="button" aria-pressed="false">Gastos</button>
+    </div>
+  </section>
+
+  <section class="sg-section"><h2>Avisos</h2>
+    <div class="banner" role="status"><svg class="icon"><use href="#i-info"/></svg><p><strong>Info.</strong> Mensaje informativo.</p></div>
+    <div class="banner banner-ok" role="status"><svg class="icon"><use href="#i-check"/></svg><p><strong>Listo.</strong> Se guardaron los cambios.</p></div>
+    <div class="banner banner-warn" role="status"><svg class="icon"><use href="#i-alert"/></svg><p><strong>Atención.</strong> Tenés vencimientos esta semana.</p></div>
+    <div class="banner banner-bad" role="alert"><svg class="icon"><use href="#i-alert"/></svg><p><strong>Error.</strong> No se pudo conectar. Probá de nuevo.</p></div>
+  </section>
+
+  <section class="sg-section"><h2>Feedback</h2>
+    <div class="sg-row">
+      <button class="btn" type="button" data-sg-toast>Mostrar toast</button>
+      <button class="btn" type="button" data-sg-toast-error>Toast de error</button>
+      <button class="btn btn-danger" type="button" data-confirm="¿Eliminar el elemento?" data-confirm-body="Esta acción no se puede deshacer." data-confirm-label="Eliminar" data-danger data-toast="Elemento eliminado">Pedir confirmación</button>
+      <button class="btn" type="button" data-open="sg-dialog">Abrir modal</button>
+    </div>
+    <dialog class="dialog" id="sg-dialog" aria-labelledby="sg-dialog-title">
+      <div class="dialog-body"><h2 class="dialog-title" id="sg-dialog-title">Título del modal</h2><p class="muted">En mobile el modal sale desde abajo, como una hoja.</p></div>
+      <div class="dialog-actions"><button class="btn" type="button" data-close>Cerrar</button><button class="btn btn-primary" type="button" data-close>Aceptar</button></div>
+    </dialog>
+  </section>
+
+  <section class="sg-section"><h2>Tarjetas y KPIs</h2>
+    <div class="kpis">
+      <article class="card kpi featured"><span class="kpi-label">Destacado</span><span class="kpi-value">$&nbsp;120.500</span><span class="kpi-delta">Detalle</span></article>
+      <article class="card kpi"><span class="kpi-label">Positivo</span><span class="kpi-value">$&nbsp;1.300.000</span><span class="kpi-delta positive">+12% vs. mes anterior</span></article>
+      <article class="card kpi"><span class="kpi-label">Negativo</span><span class="kpi-value">$&nbsp;1.179.500</span><span class="kpi-delta negative">+8% vs. mes anterior</span></article>
+    </div>
+    <article class="card"><div class="card-header"><h3 class="card-title">Barras y progreso</h3></div>
+      <div class="bars">
+        <div class="bar-row"><span>Categoría A</span><div class="bar-track"><div class="bar-fill" data-value="70%"></div></div><span class="num">$&nbsp;70.000</span></div>
+        <div class="bar-row"><span>Categoría B</span><div class="bar-track"><div class="bar-fill" data-value="35%"></div></div><span class="num">$&nbsp;35.000</span></div>
+      </div>
+      <p class="hint sg-gap">Progreso de cobranza: 64 %</p>
+      <div class="progress" role="progressbar" aria-valuenow="64" aria-valuemin="0" aria-valuemax="100" aria-label="Cobranza"><span data-value="64%"></span></div>
+    </article>
+  </section>
+
+  <section class="sg-section"><h2>Estados vacío y de carga</h2>
+    <div class="dash-grid">
+      <article class="card empty"><svg class="icon"><use href="#i-inbox"/></svg><h3>Todavía no hay movimientos</h3><p>Cuando cargues el primero, lo vas a ver acá.</p><button class="btn btn-primary" type="button">Cargar movimiento</button></article>
+      <article class="card stack" aria-busy="true" aria-label="Cargando"><div class="skeleton sg-sk-1"></div><div class="skeleton"></div><div class="skeleton sg-sk-2"></div></article>
+    </div>
+  </section>
+</main>
+</body>
+</html>
