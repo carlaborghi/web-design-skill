@@ -299,6 +299,7 @@
   border: 0; padding: 0; border-radius: var(--radius-lg);
   background: var(--surface); color: var(--ink); box-shadow: var(--shadow-lg);
   width: min(460px, calc(100vw - 32px)); max-height: calc(100dvh - 32px);
+  margin: auto; /* el reset `* { margin: 0 }` le saca el centrado nativo */
 }
 .dialog::backdrop { background: rgb(10 10 10 / .45); backdrop-filter: blur(2px); }
 .dialog[open] { animation: pop var(--dur) var(--ease); }

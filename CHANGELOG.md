@@ -1,5 +1,8 @@
 # Cambios
 
+## 1.0.1 — 2026-12-09
+- Arreglo: los modales (`.dialog`) aparecían arriba a la izquierda en desktop porque el reset `* { margin: 0 }` les sacaba el centrado nativo. Ahora tienen `margin: auto` (en mobile siguen saliendo de abajo, como hoja).
+
 ## 1.0.0 — 2026-12-07
 - Versión inicial del diseño estándar.
 - Tokens con modo claro/oscuro (`light-dark()`) y marca configurable con `--brand`.
